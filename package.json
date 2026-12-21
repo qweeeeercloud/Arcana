@@ -1,0 +1,45 @@
+{
+  "name": "arcana-memory-palace",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "icons": "node scripts/build-icons.mjs",
+    "dev:server": "node --import ./scripts/register-source.mjs src/server/index.ts",
+    "dev:client": "vite --configLoader native --host 127.0.0.1 --strictPort",
+    "build": "vite build --configLoader native && tsc -p tsconfig.server.json",
+    "start": "node dist/server/index.js",
+    "test": "vitest run --configLoader native --pool threads",
+    "study": "node --import ./scripts/register-source.mjs scripts/build-study.mjs",
+    "palace": "node --import ./scripts/register-source.mjs scripts/palace-cli.ts"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "express": "^5.3.0",
+    "fflate": "^0.8.4",
+    "lucide-react": "^1.90.0",
+    "multer": "^2.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/supertest": "^7.2.1",
+    "@vitejs/plugin-react": "^4.7.0",
+    "supertest": "^7.3.2",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "~5.7",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}

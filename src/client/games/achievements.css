@@ -1,0 +1,147 @@
+.pixel .museum-tools .award-button {
+  position:relative; gap:5px; background:#ffedac; color:#203557; border:2px solid var(--ink);
+  border-radius:5px; height:36px; min-height:36px; width:auto; padding-inline:8px; font-size:16px; white-space:nowrap;
+}
+.pixel .museum-tools .award-button:hover { background:#ffdd75; }
+.award-button i, .award-earned i {
+  position:absolute; right:-5px; top:-5px; width:11px; height:11px; background:#ed6142;
+  border:2px solid #203557; border-radius:2px; box-shadow:inset 2px 2px #ffae71;
+}
+.award-button b {
+  pointer-events:none; position:fixed; bottom:22px; right:18px; background:#fff4bd;
+  display:flex; align-items:center; gap:8px;
+  padding:9px 13px; width:max-content; font:16px var(--pixel-type); border:2px solid var(--ink);
+  border-radius:5px; box-shadow:0 3px var(--ink); z-index:4;
+}
+dialog.modal:has(> .award-book) {
+  width:min(820px,calc(100vw - 24px)); max-height:calc(100dvh - 28px);
+  border-radius:8px; border:3px solid #203557; box-shadow:0 6px #192c4f,0 26px 80px #10244345;
+  background:#fffcf1; color:#203557; padding:0;
+}
+dialog.modal:has(> .award-book) .modal-close {
+  top:12px; right:12px; border:2px solid #203557; box-shadow:0 2px #203557; background:#fffdf2;
+  color:#203557; border-radius:4px; width:32px; height:32px;
+}
+.award-book {
+  --inset:clamp(14px,3vw,26px); font:18px/1.3 var(--pixel-type);
+  display:flex; flex-direction:column; max-height:calc(100dvh - 36px);
+}
+.award-book header {
+  flex:none; min-height:128px; gap:14px; display:flex; position:relative; isolation:isolate;
+  align-items:center; padding:18px var(--inset); background:#c5e3ff; border-bottom:2px solid #203557;
+}
+.award-book header > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:78% 55%; z-index:-2; }
+.award-book header::after {
+  content:""; position:absolute; inset:0; background:linear-gradient(90deg,#e6f4ffbd,#eef9ff6b 33%,transparent 66%); z-index:-1;
+}
+.award-wings { width:112px; position:relative; display:grid; place-items:center; filter:drop-shadow(0 4px 0 #38578d30); }
+.award-wings > svg:first-child { width:100%; }
+.award-wings > svg:last-child { position:absolute; width:50%; height:auto; }
+.award-book h2 { margin:0 0 8px; font:36px/1.1 var(--pixel-type); letter-spacing:.07em; text-shadow:2px 3px #fff; }
+.award-progress { display:flex; align-items:center; gap:8px; font-size:18px; }
+.award-progress span { background:#fffdf2ed; padding:1px 6px; border-radius:3px; }
+.award-progress progress {
+  appearance:none; background:#f9fbff; width:clamp(80px,18vw,165px); height:14px;
+  border:2px solid #263c62; border-radius:3px; overflow:hidden; color:#ffb937;
+}
+.award-progress progress::-webkit-progress-bar { background:#f9fbff; box-shadow:inset 0 2px #d3dff1; }
+.award-progress progress::-webkit-progress-value { background:#ffb937; box-shadow:inset 0 3px #ffe375; }
+.award-progress progress::-moz-progress-bar { background:#ffb937; }
+.award-tabs, .award-book footer { flex:none; display:flex; align-items:center; margin-inline:var(--inset); }
+.award-tabs { gap:clamp(16px,3vw,32px); border-bottom:2px solid #cccfce; }
+.award-tabs button {
+  padding:16px 2px 12px; background:transparent; font:inherit; color:#506584; margin-bottom:-2px;
+  border-bottom:4px solid transparent;
+}
+.award-tabs button[aria-pressed=true] { color:#2457ae; border-color:#3a71d3; }
+.award-tabs button:hover { color:#194f9c; }
+.award-tabs small { margin-left:auto; font-size:16px; color:#486084; }
+.award-grid {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-content:start;
+  padding:22px var(--inset); overflow:auto; overscroll-behavior:contain;
+}
+.award-earned, .award-locked {
+  min-height:86px; padding:10px 13px; border:2px solid; border-radius:6px; display:flex;
+  align-items:center; gap:12px; position:relative; text-align:left; font:inherit;
+}
+.award-locked {
+  color:#758aa6; border-color:#c3cfda; box-shadow:0 3px #c3cfda; justify-content:center;
+  background:repeating-linear-gradient(135deg,#edf2f5 0 7px,#e9eff3 7px 9px);
+}
+.award-locked span { line-height:1; letter-spacing:.02em; }
+.award-earned {
+  color:var(--ink); background:#fffef8; border-color:#254574; box-shadow:0 3px #254574;
+}
+.award-earned i { top:5px; right:5px; width:8px; height:8px; border-width:0; }
+.award-earned h3 { font:19px/1.2 var(--pixel-type); margin:0; overflow-wrap:anywhere; }
+.award-earned small { display:block; color:#52627b; margin-top:5px; font:13px/1.45 "Microsoft YaHei",sans-serif; }
+.award-medal {
+  width:48px; height:48px; flex:none; display:grid; place-items:center; border-radius:5px;
+  border:2px solid #e4ac41; background:#fff0b9; box-shadow:inset 0 0 0 3px #fff9de;
+}
+button.award-earned .award-medal { background:linear-gradient(135deg,#fde5ff,#dbfaff 65%,#fff5bd); border-color:#89aada; box-shadow:inset 0 0 0 2px #fff; }
+button.award-earned small { color:#2e5aa2; }
+button.award-earned:hover { background:#ebf5ff; }
+.award-grid p { grid-column:1/-1; text-align:center; padding-block:40px; margin:0; color:#677a95; }
+.award-book footer { gap:12px; border-top:2px solid #cccfce; padding:16px 0 19px; font-size:16px; }
+.award-book footer label { margin-right:auto; cursor:pointer; display:flex; align-items:center; gap:7px; min-height:32px; }
+.award-book input { margin:0; width:17px; height:17px; accent-color:#3769bf; }
+.award-book footer button {
+  background:white; height:32px; width:40px; line-height:1; padding:0; border:2px solid #203557;
+  border-radius:4px; box-shadow:0 2px #203557;
+}
+.award-book footer button:enabled:hover { background:#e5efff; }
+.award-book footer span { min-width:44px; text-align:center; }
+@media (prefers-reduced-motion:no-preference) {
+  .pixel:not(.still) .award-earned:has(i) .award-medal { animation:pin-medal .42s steps(6); }
+  .pixel:not(.still) .award-button b { animation:pin-medal .24s steps(4); }
+  @keyframes pin-medal { 0% { transform:translateY(-5px) scale(.7); } 65% { transform:translateY(1px) scale(1.08); } }
+}
+@media(min-width:906px) {
+  .pixel .museum-navbar { column-gap:clamp(18px,2vw,36px); }
+}
+@media(min-width:1181px) and (max-width:1300px) {
+  .pixel .museum-navbar { width:94%; }
+  .pixel .museum-navbar nav { gap:20px; }
+}
+@media(max-width:1330px) {
+  .pixel .museum-tools .award-button { width:36px; padding:0; }
+  .award-button span { display:none; }
+}
+@media(max-width:720px) {
+  .award-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding-block:16px; }
+  .award-book header { min-height:100px; gap:9px; }
+  .award-wings { width:76px; }
+  .award-book h2 { font-size:28px; }
+  .award-book footer { padding-block:10px 13px; }
+  .award-earned,.award-locked { min-height:76px; padding:9px; gap:8px; }
+  .award-medal { width:38px; height:38px; }
+  .award-medal svg { width:26px; height:26px; }
+  button.award-earned .award-medal .relic-sprite { width:32px; height:32px; }
+}
+@media(max-width:550px) {
+  .pixel .museum-tools .award-button { width:30px; height:30px; min-height:30px; }
+  .award-button svg { width:20px; }
+  .award-book { --inset:12px; }
+  .award-tabs { gap:0; justify-content:space-between; font-size:16px; }
+  .award-tabs small { display:none; }
+  .award-tabs button { padding-block:13px 10px; }
+  .award-book header { min-height:92px; padding-block:12px; }
+  .award-book header::after { background:linear-gradient(90deg,#e6f4ffcf,#e7f5ff9c 52%,transparent 94%); }
+  .award-progress { font-size:15px; gap:4px; }
+  .award-grid { gap:10px; }
+  .award-earned { align-content:center; display:grid; grid-template-columns:auto 1fr; padding:9px 6px; gap:6px; }
+  .award-earned h3 { font-size:16px; }
+  .award-earned small { font-size:12px; margin-top:3px; }
+  .award-medal { width:32px; height:32px; border:0; box-shadow:none; }
+  .award-book footer { gap:7px; font-size:15px; }
+  .award-book footer button { width:32px; }
+}
+@media(max-width:380px) {
+  .award-wings { width:58px; }
+  .award-book h2 { font-size:25px; }
+  .award-progress progress { width:66px; }
+  .award-earned .award-medal { width:26px; height:26px; }
+  .award-earned .award-medal svg { width:22px; height:22px; }
+  button.award-earned .award-medal .relic-sprite { width:26px; height:26px; }
+}

@@ -1,0 +1,60 @@
+.scene-note {
+  position: absolute;
+  pointer-events: none;
+  left: 50%;
+  bottom: 8%;
+  z-index: 3;
+  translate: -50%;
+  width: max-content;
+  max-width: min(90%, 85vw);
+  padding: 9px 15px;
+  background: #162b50;
+  box-shadow: 0 3px #fdb952;
+  font: 16px/1.35 var(--pixel-type);
+  color: #fff5cf;
+}
+.panorama .scene-note { left: 65%; top: 41%; bottom: auto; }
+.flight, .post-drop, .sleeper, .bridge-cat, .night-lights button {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.post-drop { width: 46px; height: 44px; left: 53%; bottom: 8%; }
+.post-drop svg { width: 34px; filter: drop-shadow(0 2px white); }
+.night-lights { position: absolute; width: 9%; aspect-ratio: 1.25; left: 51.5%; top: 12%; }
+.night-lights > svg { width: 100%; overflow: visible; filter: drop-shadow(0 0 3px #ffd866); }
+.night-lights button { width: 37px; height: 37px; translate: -50% -50%; }
+.night-lights button:nth-of-type(1) { left: 0; top: 100%; }
+.night-lights button:nth-of-type(2) { left: 50%; top: 0; }
+.night-lights button:nth-of-type(3) { left: 100%; top: 100%; }
+.night-lights button svg { width: 16px; height: 16px; filter: brightness(2) saturate(.1); }
+.night-lights button[aria-pressed=true] svg, .night-lights button:hover svg { width: 24px; height: 24px; filter: drop-shadow(0 0 6px #ffe791); }
+.sleeper { left: 80%; top: 67%; width: max(12%, 44px); height: max(12%, 44px); translate: -50% -50%; }
+.sleeper span, .bridge-cat[aria-pressed=true]::before {
+  position: absolute; bottom: 90%; left: 50%; translate: -50%; white-space: nowrap;
+  font: 18px var(--pixel-type); color: var(--ink);
+  padding: 2px 6px; background: #fffcee; border: 2px solid var(--ink);
+}
+.room-window:has(.sleeper span) .doze { visibility: hidden; }
+.bridge-cat { top: 76.9%; left: 65%; translate: -50% -100%; width: clamp(32px,2.65%,54px); }
+.bridge-cat::after {
+  content:""; position:absolute; left:15%; bottom:3%; width:78%; height:10%; z-index:-1;
+  background:#66598e59; clip-path:polygon(8% 0,91% 0,100% 50%,91% 100%,8% 100%,0 50%);
+}
+.bridge-cat svg { width: 100%; display: block; }
+.panorama:has(.orb[aria-pressed=true]) .bridge-cat svg { filter:brightness(.79) hue-rotate(-12deg); }
+.bridge-cat[aria-pressed=true]::before { content: "喵！"; }
+.pixel:not(.still) .post-drop { animation: mail-drop .83s steps(15) both; }
+.pixel:not(.still) .bridge-cat[aria-pressed=true] svg { animation: cat-hop .42s steps(6); }
+.pixel:not(.still) .scene-note { animation: greetings .23s steps(5); }
+@keyframes mail-drop { from { transform: translate(13vw,-65px) rotate(25deg); } }
+@keyframes cat-hop { 50% { transform: translateY(-12px); } }
+@keyframes greetings { from { opacity: .25; transform: translateY(9px); } }
+@media(max-width:720px) {
+  .panorama .scene-note { left: 73%; font-size: 14px; }
+  .arcade-mast .scene-note { font-size: 14px; }
+  .night-lights { left: 53%; top: 17%; width: 8%; }
+  .bridge-cat { left: 66%; }
+  .post-drop { left: 42%; }
+}

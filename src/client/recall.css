@@ -1,0 +1,175 @@
+dialog.modal:has(> .recall) {
+  width: min(760px, calc(100vw - 28px));
+  overscroll-behavior: contain;
+  background: #fcfbf8;
+  color: #20374b;
+  border: 1px solid #d1b17d66;
+  border-radius: 18px;
+  box-shadow: 0 3px 16px #06132640, 0 28px 88px #050d1aa6;
+}
+dialog.modal:has(> .recall)::backdrop {
+  background: #14263c66;
+  backdrop-filter: blur(14px);
+}
+dialog.modal:has(> .recall) .modal-close {
+  background: transparent;
+  color: #334960;
+  top: 16px;
+  right: 16px;
+}
+.recall {
+  --brass: #896533;
+  --soft: #526475;
+  --inset: clamp(18px, 4vw, 40px);
+  color-scheme: light;
+  text-align: center;
+  overflow-wrap: anywhere;
+  background: radial-gradient(ellipse at center top, #dde9f470, transparent 72%);
+}
+.recall button:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.recall-bar, .recall-bar strong, .recall-order, .recall-actions, .recall-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.recall-bar {
+  min-height: 68px;
+  justify-content: space-between;
+  padding: 12px 70px 12px var(--inset);
+}
+.recall-bar strong {
+  color: var(--brass);
+  letter-spacing: .12em;
+  font-size: 14px;
+}
+.recall-order {
+  border-radius: 10px;
+  background: #e9eef2;
+  gap: 2px;
+  padding: 3px;
+}
+.recall-order button {
+  background: transparent;
+  color: var(--soft);
+  padding: 8px clamp(9px, 1.8vw, 16px);
+  border-radius: 7px;
+  font-size: 13px;
+}
+.recall-order button[aria-pressed="true"] {
+  color: #fff;
+  background: #25445f;
+  opacity: 1;
+}
+.recall progress {
+  display: block;
+  width: 100%;
+  height: 2px;
+  appearance: none;
+  border: 0;
+  background: #809ab537;
+}
+.recall progress::-webkit-progress-bar { background: transparent; }
+.recall progress::-webkit-progress-value { background: var(--brass); }
+.recall progress::-moz-progress-bar { background: var(--brass); }
+.recall-body { padding: clamp(18px, 3.5dvh, 38px) var(--inset) 0; }
+.recall-body p { margin: 0; }
+.recall .recall-counter {
+  font-size: 13px;
+  letter-spacing: .12em;
+  font-variant-numeric: tabular-nums;
+  color: var(--brass);
+}
+.recall-body h2 {
+  color: #20374b;
+  font: 500 clamp(24px, 4vw, 32px)/1.4 var(--cn-serif);
+  letter-spacing: .08em;
+  margin: 10px 0 0;
+}
+.recall-body img:not([hidden]) {
+  display: block;
+  margin: clamp(14px, 2.5dvh, 26px) auto 0;
+  width: min(100%, 66dvh);
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  border-radius: 9px;
+  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline-offset: -1px;
+  box-shadow: 0 6px 30px #05101d15;
+}
+.recall-body .recall-scene {
+  max-width: 29em;
+  margin: clamp(18px, 3dvh, 32px) auto 0;
+  font: 500 clamp(17px, 2.6vw, 20px)/1.8 var(--cn-serif);
+  text-wrap: balance;
+}
+.recall-body .recall-hint {
+  color: var(--soft);
+  font-size: 14px;
+  margin-top: 12px;
+}
+.recall-answer {
+  font-size: 17px;
+  line-height: 1.6;
+  margin-top: 16px;
+}
+.recall-answer strong {
+  color: var(--brass);
+  font: 500 clamp(30px, 5vw, 40px)/1.35 var(--serif), var(--cn-serif);
+}
+.recall-answer small { color: var(--soft); margin-left: 10px; }
+.recall-answer div {
+  margin-top: 12px;
+  color: var(--soft);
+  line-height: 1.8;
+  font-size: 15px;
+}
+.recall-summary { padding-block: clamp(30px, 7dvh, 66px); }
+.recall-actions {
+  position: sticky;
+  bottom: 0;
+  padding: clamp(18px, 3.5dvh, 34px) var(--inset);
+  background: linear-gradient(transparent, #fcfbf8 18px);
+}
+.recall-actions button {
+  flex: 1;
+  max-width: 250px;
+  min-height: 48px;
+  background: #fff;
+  color: #263f54;
+  border: 1px solid #a6b5c1;
+  border-radius: 9px;
+  font-size: 15px;
+  transition: background-color 150ms ease-out, scale 150ms ease-out;
+}
+.recall-actions .recall-primary {
+  border-color: transparent;
+  background: #213e59;
+  color: #fff;
+  font-weight: 600;
+}
+.recall kbd {
+  font: inherit;
+  font-size: 11px;
+  border: 1px solid;
+  border-radius: 4px;
+  padding: 2px 5px;
+  opacity: .75;
+}
+@media (hover: hover) {
+  .recall-actions button:hover, .recall-order button[aria-pressed=false]:enabled:hover { background: #d2dee5; }
+  .recall-actions .recall-primary:hover { background: #33546e; }
+}
+.recall-actions button:enabled:active { scale: .96; }
+@media (max-height: 720px) {
+  .recall-body img:not([hidden]) { width: min(100%, 51dvh); }
+}
+@media (pointer: coarse), (max-width: 480px) {
+  .recall kbd { display: none; }
+}
+@media (max-width: 400px) {
+  .recall-bar { padding-right: 54px; }
+  .recall-bar strong { letter-spacing: 0; gap: 4px; }
+  .recall-order button { padding-inline: 6px; }
+  .recall-actions button { gap: 6px; }
+}

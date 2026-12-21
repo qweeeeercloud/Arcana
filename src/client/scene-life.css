@@ -1,0 +1,210 @@
+/* Scenery is layered at the aspect ratio of the illustration. */
+.weather, .afterglow, .starfield, .room-life, .page-glow { position: absolute; inset: 0; pointer-events: none; }
+.weather { overflow: hidden; }
+.afterglow {
+  background: linear-gradient(#171441bc, #a34d8f88 58%, #f6a5534d);
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transition: opacity 850ms steps(14);
+}
+.panorama { isolation: isolate; }
+@media (prefers-reduced-motion: no-preference) {
+  .pixel:not(.still) .panorama :is(.cloud-whale, .bridge-cat) > svg { transition: filter 850ms steps(14); }
+}
+.panorama:has(.orb[aria-pressed=true]) .afterglow { opacity: 1; }
+.palace-horizon:has(.orb[aria-pressed=true]) :is(.atlas-caption,.atlas-stats span,.atlas-stats b) { color: white; text-shadow: 1px 2px #493a78; }
+.palace-horizon:has(.orb[aria-pressed=true]) .atlas-stats span + span::before { background: white; }
+.orb {
+  position: absolute;
+  top: 11.5%;
+  left: 64.8%;
+  translate: -50% -50%;
+  width: 6.4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff4d526;
+  box-shadow: 0 0 22px 5px #ffe9a782;
+}
+.orb:hover, .orb:focus-visible { box-shadow: 0 0 24px 10px #ffde82aa; }
+.orb[aria-pressed=true] { background: #fffad3; box-shadow: 0 0 22px #ffd478; }
+.orb[aria-pressed=true]::after { content:""; position:absolute; inset:-4% 0 15% 21%; border-radius:50%; background: #574782; }
+.starfield {
+  height: 55%;
+  background-image: radial-gradient(2px 2px at 21% 21%, #fffde6 80%,transparent), radial-gradient(1px 1px at 85% 72%, #fff 90%, transparent);
+  background-size: 113px 83px, 79px 63px;
+  mask-image: linear-gradient(black, transparent);
+}
+.meteor { position: absolute; top: 3%; left: 85%; width: 8%; height: 3px; rotate: -25deg; background: linear-gradient(90deg,#fff,transparent); }
+.flock { position: absolute; top: 28%; left: 37%; width: clamp(28px,3.1%,64px); aspect-ratio: 1; }
+.flock svg { width: 70%; position: absolute; top: 0; left: 0; }
+.flock svg:nth-child(2) { width: 55%; top: 37%; left: -66%; }
+.flock svg:nth-child(3) { width: 43%; top: -31%; left: -123%; }
+.flock .wing { transform-origin: 13px 7px; }
+.cascade { position: absolute; width: 2%; left: 91.2%; top: 59%; height: 31%; overflow: hidden; }
+.cascade:nth-of-type(2) { left: 66.6%; top: 58%; width: 1.7%; height: 13%; }
+.cascade:nth-of-type(3) { left: 81.6%; top: 82%; height: 12%; width: 2.2%; }
+.cascade::after {
+  content: ""; position: absolute; width: 100%; height: 200%; bottom: 0;
+  background: linear-gradient(#e7feffbb 40%, transparent 42%) 12% 0/10% 24% repeat-y,
+    linear-gradient(#fff7 30%,transparent 30%) 48% 0/9% 33% repeat-y,
+    linear-gradient(#fff9 40%, transparent 40%) 82% 0/16% 16.6667% repeat-y;
+}
+.room-window { position: relative; }
+.room-life { container-type: inline-size; overflow: hidden; }
+.room-life i, .page-glow i { position: absolute; opacity: 0; }
+.doze i {
+  left: 76%; top: 57%; font: 5cqw var(--pixel-type); color: #fffce6;
+  text-shadow: 1px 1px #62415e, -1px -1px #62415e;
+}
+.brew i { left: 65.2%; top: 56%; width: 2%; aspect-ratio: 1; border: 1px solid #376fc4; background: #8ef0ff; box-shadow: inset 2px 2px #fff; }
+.brew i:nth-child(2) { left: 71%; top: 54%; }
+.brew i:nth-child(3) { left: 67.5%; }
+.motes i, .page-glow i {
+  left: 35%; top: 45%; width: 3%; aspect-ratio: 1; background: #fffdd0;
+  clip-path: polygon(40% 0,60% 0,60% 30%,70% 30%,70% 40%,100% 40%,100% 60%,70% 60%,70% 70%,60% 70%,60% 100%,40% 100%,40% 70%,30% 70%,30% 60%,0 60%,0 40%,30% 40%,30% 30%,40% 30%);
+}
+.motes i:nth-child(2) { left: 15%; top: 39%; }
+.motes i:nth-child(3) { left: 24%; top: 74%; }
+.ginkgo i {
+  top: 8%; left: 43%; width: 3.2%; aspect-ratio: 1; background: #ffbf18;
+  box-shadow: inset 0 -1cqw #d76a10;
+  clip-path: polygon(0 20%,20% 20%,20% 0,45% 0,45% 24%,58% 24%,58% 0,80% 0,80% 20%,100% 20%,100% 48%,62% 78%,62% 100%,46% 100%,46% 78%,0 48%);
+}
+.ginkgo i:nth-child(2) { left: 67%; background: #ffdb48; }
+.ginkgo i:nth-child(3) { left: 55%; }
+.ginkgo i:nth-child(4) { left: 12%; top: 21%; }
+.ginkgo i:nth-child(5) { left: 75%; top: 60%; }
+.room-life::before, .ginkgo::after {
+  content: ""; position: absolute; width: 12%; aspect-ratio: 1; left: 25%; top: 55%;
+  background: radial-gradient(#fff5a1, #ffb92388 36%, transparent 70%); opacity: 0;
+}
+.ginkgo::after { left: 61%; }
+.doze::before { left: 5%; top: 34%; width: 23%; }
+.motes::before {
+  left: 0; top: 32%; width: 52%;
+  background: radial-gradient(ellipse at 30% 50%, #ffdf815c, transparent 65%);
+}
+.brew::before {
+  width: 6%; left: 47%; top: 44.7%;
+  background: radial-gradient(#fff 12%, #91ffffb0 35%, transparent 70%);
+}
+.pixel .collection-sky { overflow: hidden; container-type: size; pointer-events: none; z-index: 0; }
+.collection > :not(.collection-sky), .collection .section-heading { position: relative; }
+.book-view { width: max(100%, 300cqh); aspect-ratio: 3; position: absolute; top: 54%; left: 61%; translate: -61% -54%; }
+.book-view > img { display: block; width: 100%; }
+.book-falls { display: none; }
+.book-falls .cascade { left: 52.8%; top: 55%; width: .8%; height: 14%; }
+.book-falls .cascade:nth-of-type(2) { left: 68.5%; top: 38%; width: .94%; height: 14%; }
+.book-falls .cascade:nth-of-type(3) { left: 80.4%; top: 36.5%; width: 1.1%; height: 9%; }
+.page-glow i { width: .66%; top: 58%; left: 72%; background: #fff4c9; }
+.page-glow i:nth-child(2) { top: 50%; left: 78.6%; width: .8%; }
+.page-glow i:nth-child(3) { top: 55%; left: 68.4%; width: .52%; }
+@media (prefers-reduced-motion: no-preference) {
+  .pixel:not(.still) .book-falls { display: block; opacity: .72; }
+  /* The paper pivots around the spine, 74% across and 65.5% down the artwork. */
+  .pixel:not(.still) .page-glow::before {
+    content: ""; position: absolute; left: 67.25%; top: 47%; width: 13.5%; height: 18.5%;
+    background: linear-gradient(175deg, #ffefcd, #fffef8 38%, #fff7e6 68%, #e0bfd2);
+    animation: turn-page 12s steps(12) -1s infinite;
+  }
+  .pixel:not(.still) .page-glow i { animation: page-dust 6s steps(42) infinite; }
+  .pixel:not(.still) .page-glow i:nth-child(2) { animation-delay: -2s; }
+  .pixel:not(.still) .page-glow i:nth-child(3) { animation-delay: -4s; }
+}
+@keyframes turn-page {
+  0%, 10%, 36%, 100% { opacity: 0; }
+  10% { clip-path: polygon(49% 100%, 52% 73%, 61% 42%, 75% 25%, 88% 26%, 96% 32%, 77% 51%, 60% 76%, 51% 100%); }
+  16% { opacity: .94; clip-path: polygon(49% 100%, 51% 69%, 57% 34%, 67% 10%, 78% 10%, 87% 17%, 73% 43%, 59% 72%, 51% 100%); }
+  22% { clip-path: polygon(49% 100%, 46% 75%, 41% 41%, 33% 9%, 43% 3%, 51% 4%, 56% 39%, 55% 71%, 51% 100%); }
+  29% { opacity: .96; clip-path: polygon(49% 100%, 39% 76%, 24% 53%, 4% 31%, 15% 22%, 24% 20%, 39% 43%, 48% 72%, 51% 100%); }
+  36% { clip-path: polygon(49% 100%, 38% 80%, 21% 65%, 2% 49%, 12% 40%, 21% 39%, 37% 56%, 47% 79%, 51% 100%); }
+}
+@keyframes page-dust {
+  0%, 85%, 100% { opacity: 0; }
+  21%, 45% { opacity: .9; }
+  42% { transform: translate(-85%, -240%); }
+  85% { transform: translate(120%, -670%); }
+}
+.find {
+  position: absolute; padding: 0; background: transparent; border: 0; translate: -50% -50%;
+  display: grid; place-items: center; width: 44px; height: 44px; pointer-events: auto;
+}
+.find img { width: clamp(25px,2.4vw,36px); }
+.find:is(:hover,:focus-visible) img { filter: drop-shadow(0 0 4px #ffe386); }
+.found-sky { left: 50.4%; top: 74.5%; }
+.found-books { left: 62%; top: 71.5%; }
+.found-lab { left: 88%; top: 22%; }
+.found-dorm { left: 14%; top: 30%; }
+.found-classroom { left: 51%; top: 54%; }
+span.find {
+  pointer-events: none; display: flex; width: max-content; gap: 4px; height: auto;
+  padding: 5px 9px; background: #172c54; color: white; font: 18px var(--pixel-type); box-shadow: 0 3px #ffb749;
+}
+span.find small { color: #fff5a8; font-size: 14px; }
+.sky-visit { position: absolute; width: 19%; right: 18%; top: 16%; }
+.airship { width: 100%; display:block; }
+.rotor { transform-origin: 31px 42px; }
+@media(max-width:720px) {
+  .book-view { left: 42%; top: 50%; translate: -42% -50%; }
+  .panorama .found-sky { left: 55%; top: 72%; }
+  .palace-horizon:has(.orb[aria-pressed=true]) :is(.atlas-caption,.atlas-stats span,.atlas-stats b) { color: var(--ink); text-shadow: none; }
+  .palace-horizon:has(.orb[aria-pressed=true]) .atlas-stats span + span::before { background: var(--ink); }
+  .sky-visit { right: 26%; }
+  .collection > .section-heading { pointer-events: none; }
+  .collection > .section-heading :is(button, .deck-description) { pointer-events: auto; }
+  .collection:has(.back-button) .found-books { display: none; }
+}
+.pixel:not(.still) .flock { animation: coast 23s steps(230) -5s infinite; }
+.pixel:not(.still) .wing { animation: flap .86s steps(4) infinite; }
+.pixel:not(.still) .flock svg:nth-child(2) .wing { animation-delay: -.19s; }
+.pixel:not(.still) .flock svg:nth-child(3) .wing { animation-delay: -.4s; }
+.pixel:not(.still) .cascade::after { animation: flow 1.48s steps(18) infinite; }
+.pixel:not(.still) .cascade:nth-of-type(2)::after { animation-duration: .86s; }
+@media (prefers-reduced-motion: no-preference) {
+  .pixel:not(.still) .room-life i { animation: float-light 4.2s steps(24) infinite; }
+  .pixel:not(.still) .doze i { animation-name: snooze; }
+  .pixel:not(.still) .ginkgo i { animation: ginkgo-fall 7s steps(70) infinite; }
+  .pixel:not(.still) .room-life i:nth-child(2) { animation-delay: -1.4s; }
+  .pixel:not(.still) .room-life i:nth-child(3) { animation-delay: -2.8s; }
+  .pixel:not(.still) .ginkgo i:nth-child(4) { animation-delay: -4.2s; }
+  .pixel:not(.still) .ginkgo i:nth-child(5) { animation-delay: -5.6s; }
+  .pixel:not(.still) .room-life::before, .pixel:not(.still) .ginkgo::after { animation: lantern-light 3.6s ease-in-out infinite alternate; }
+  .pixel:not(.still) .motes::before { animation-duration: 5s; }
+  .pixel:not(.still) .brew::before { opacity: 1; animation: crystal-orbit 9s steps(96) infinite; }
+  .pixel:not(.still) .ginkgo::after { animation-delay: -3s; }
+}
+@keyframes crystal-orbit {
+  from { transform: rotate(0deg) translateX(140%); }
+  to { transform: rotate(360deg) translateX(140%); }
+}
+@keyframes lantern-light { from { opacity: .1; } to { opacity: .85; } }
+@keyframes ginkgo-fall {
+  0%, 90%, 100% { opacity: 0; }
+  12%, 68% { opacity: 1; }
+  25% { transform: translate(160%, 165%) rotate(55deg); }
+  54% { transform: translate(-105%, 335%) rotate(-48deg); }
+  90%, 100% { transform: translate(115%, 560%) rotate(76deg); }
+}
+.pixel:not(.still) .rotor { animation: flap .19s steps(2) infinite; }
+.pixel:not(.still) .airship { animation: drift 4.5s steps(7) infinite; }
+.pixel:not(.still) .meteor { animation: shooting 5s steps(42) infinite; }
+.pixel:not(.still) .sky-visit { animation: crossing 7s steps(110) both; }
+.pixel:not(.still) span.find { animation: ascend 2.4s ease-out both; }
+.pixel:not(.still) .find:hover img { animation: drift 1.3s steps(4) infinite; }
+.pixel.still :is(.traveller b,.secret-star svg,.palace-horizon .museum-width,.afterglow,.space-view img,.match-tile,.match-tile span,.corridor-tiles button,.echo-signal,.echo-place) {
+  animation: none; transition: none; transform: none;
+}
+@keyframes coast {
+  0% { transform: translate(-10%,40%); opacity: 0; }
+  8%,72% { opacity: 1; }
+  38% { transform: translate(330%,-65%); }
+  90%,100% { transform: translate(920%,35%); opacity: 0; }
+}
+@keyframes flap { 50% { transform: scaleY(-.84); } }
+@keyframes flow { to { transform: translateY(50%); } }
+@keyframes float-light { 0%,75%,100% { opacity: 0; } 20%,47% { opacity: 1; } 75% { transform: translate(130%,-440%); } }
+@keyframes snooze { 0%,61%,100% { opacity: 0; } 18%,39% { opacity: 1; } 61% { transform: translate(.8em,-1.6em); } }
+@keyframes drift { 50% { transform: translateY(-7px); } }
+@keyframes shooting { 0% { opacity: 0; } 5% { opacity: 1; } 22%,100% { transform: translateX(-500%); opacity: 0; } }
+@keyframes crossing { from { transform: translateX(-350%); } to { transform: translateX(230%); } }
+@keyframes ascend { 0% { opacity: 0; } 16%,80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-50px); } }

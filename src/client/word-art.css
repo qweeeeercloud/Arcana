@@ -1,0 +1,183 @@
+/* A word owns its illustration; category controls the surrounding atmosphere. */
+.painting-wait {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 14%;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font: 20px/1.45 var(--serif);
+  color: #ffe3ad;
+  background: radial-gradient(ellipse, #274457, #0b1b28);
+}
+.deck-mini-card .painting-wait { font-size: 12px; }
+.add-card-art .painting-wait { font-size: 9px; }
+.world-painting.word-painting {
+  object-position: center;
+  filter: saturate(0.94) brightness(0.96);
+}
+.art-panel .world-vignette {
+  background: linear-gradient(
+    0deg,
+    #070e12d9,
+    transparent 25%,
+    transparent 78%,
+    #070e1255
+  );
+}
+.visual-memory {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 10px;
+  line-height: 1.7;
+  color: var(--art-color);
+  margin: 0 0 14px;
+  min-height: 18px;
+  letter-spacing: 0.15px;
+}
+.visual-memory svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  opacity: 0.75;
+}
+.visual-memory span {
+  overflow-wrap: anywhere;
+}
+.card-body > .meaning {
+  min-height: 0;
+  margin-bottom: 9px;
+}
+.card-body {
+  padding-bottom: 59px;
+}
+.detail-art-frame .world-painting.word-painting {
+  height: 72%;
+  margin-top: 17px;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.94) brightness(0.95);
+}
+.detail-art-frame .world-vignette {
+  background: linear-gradient(
+    0deg,
+    #0a1514 6%,
+    #0a1514f5 21%,
+    transparent 43%,
+    transparent 85%,
+    #07121b7a
+  );
+}
+.detail-card-surface > .world-art {
+  background: #0a1514;
+}
+.detail-caption {
+  color: var(--art-color);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.visual-memory-description {
+  padding: 12px 14px;
+  background: rgba(var(--world-rgb), 0.055);
+  border-left: 2px solid rgba(var(--world-rgb), 0.5);
+  border-radius: 0 4px 4px 0;
+}
+.visual-memory-description strong {
+  display: block;
+  font-weight: 500;
+  color: var(--art-color);
+  margin-bottom: 5px;
+  font-size: 11px;
+}
+.word-art-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      rgba(var(--world-rgb), 0.18),
+      transparent 70%
+    ),
+    #101d1c;
+  text-align: center;
+  padding: 20px;
+}
+.word-art-placeholder > span {
+  font-family: var(--serif);
+  font-size: 70px;
+  color: var(--art-color);
+  opacity: 0.55;
+  line-height: 1;
+  text-shadow: 0 0 24px rgba(var(--world-rgb), 0.2);
+}
+.word-art-placeholder small {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #aab7a5;
+  z-index: 1;
+}
+.detail-art-frame .word-art-placeholder {
+  justify-content: flex-start;
+  padding-top: 70px;
+}
+.add-card-art .word-art-placeholder {
+  padding: 0;
+  gap: 0;
+}
+.add-card-art .word-art-placeholder > span {
+  font-size: 26px;
+}
+.add-card-art .word-art-placeholder small {
+  display: none;
+}
+.deck-mini-card .word-art-placeholder {
+  padding: 10px;
+  gap: 8px;
+}
+.deck-mini-card .word-art-placeholder > span {
+  font-size: 40px;
+}
+.deck-mini-card .word-art-placeholder small {
+  font-size: 6px;
+}
+@media (max-width: 650px) {
+  .visual-memory {
+    font-size: 9px;
+    line-height: 1.7;
+    gap: 4px;
+    margin-bottom: 12px;
+    min-height: 30px;
+  }
+  .visual-memory svg {
+    width: 10px;
+    height: 10px;
+    margin-top: 3px;
+  }
+  .card-body {
+    padding-bottom: 48px;
+  }
+  .card-body > .meaning {
+    min-height: 38px;
+    margin-bottom: 8px;
+  }
+  .detail-art-frame .world-painting.word-painting {
+    height: 72%;
+    margin-top: 12px;
+  }
+  .detail-caption {
+    display: block;
+    margin: 19px 0 0;
+    font-size: 10px;
+  }
+  .detail-art-frame .word-art-placeholder {
+    padding-top: 44px;
+  }
+  .detail-art-frame .word-art-placeholder > span {
+    font-size: 48px;
+  }
+}

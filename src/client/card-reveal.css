@@ -1,0 +1,297 @@
+/* Collection cards lead with their memory image; knowledge appears on intent. */
+.touch-hint {
+  display: none;
+}
+
+.knowledge-card {
+  aspect-ratio: 2 / 3;
+  align-self: start;
+  width: 100%;
+  height: auto;
+}
+
+.deck-card-item .knowledge-card {
+  flex: none;
+}
+
+.knowledge-card .preserve-scene {
+  background: #08121b;
+}
+
+.knowledge-card .preserve-scene .word-painting {
+  object-fit: contain;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 16%,
+    #000 25%,
+    #000 75%,
+    transparent 84%
+  );
+}
+
+.knowledge-card .card-open {
+  display: block;
+  height: 100%;
+}
+
+.knowledge-card.is-reorderable .card-open {
+  cursor: grab;
+}
+
+.knowledge-card.is-dragging {
+  animation: none;
+  z-index: 10;
+  opacity: 0.38;
+  transform: perspective(800px) scale(0.94) rotateZ(-1.5deg);
+}
+
+.knowledge-card.is-dragging .card-body,
+.knowledge-card.is-dragging .favorite-button {
+  opacity: 0;
+}
+
+.knowledge-card.is-dragging .card-open {
+  cursor: grabbing;
+}
+
+.knowledge-card.is-drop-target {
+  animation: none;
+  z-index: 9;
+  transform: perspective(800px) translateY(-7px) scale(1.015);
+}
+
+.knowledge-card.is-drop-target .material-frame {
+  filter: drop-shadow(0 0 8px var(--rarity));
+}
+
+.knowledge-card.is-drop-target .material-frame::after {
+  opacity: 0.85;
+}
+
+.knowledge-card.card-drag-preview {
+  position: fixed;
+  top: -10000px;
+  left: -10000px;
+  margin: 0;
+  pointer-events: none;
+  animation: none;
+  opacity: 1;
+  transform: scale(1.035) rotate(-2deg);
+  filter: drop-shadow(0 18px 14px #0009);
+}
+
+.card-drag-preview .card-body,
+.card-drag-preview .favorite-button {
+  display: none;
+}
+
+.card-drag-preview .material-frame {
+  filter: drop-shadow(0 0 4px var(--rarity));
+}
+
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid #a5b48a2e;
+  border-radius: 4px;
+  color: #b3b89b;
+  font-size: 10px;
+  background: #18241c;
+}
+
+.sound-toggle:hover {
+  color: #e0cc94;
+  border-color: #b9a27077;
+}
+
+.knowledge-card .art-panel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+}
+
+.knowledge-card .art-panel .world-vignette {
+  background: linear-gradient(
+    0deg,
+    #06100e9c,
+    transparent 30%,
+    transparent 80%,
+    #050c0b4d
+  );
+  transition: background 0.45s ease;
+}
+
+.knowledge-card .edition-label,
+.knowledge-card .card-number,
+.knowledge-card .art-category {
+  display: none;
+}
+
+.knowledge-card .card-body {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  padding: 108px 28px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-align: center;
+  background: linear-gradient(
+    0deg,
+    #07110ff7 0%,
+    #0a1714e8 47%,
+    #0a17145c 73%,
+    transparent 100%
+  );
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.32s ease,
+    transform 0.42s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+
+.knowledge-card:hover .card-body,
+.knowledge-card:has(.card-open:focus-visible) .card-body,
+.knowledge-card:has(.favorite-button:focus-visible) .card-body {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.knowledge-card:hover .art-panel .world-vignette,
+.knowledge-card:has(.card-open:focus-visible) .art-panel .world-vignette,
+.knowledge-card:has(.favorite-button:focus-visible) .art-panel .world-vignette {
+  background: linear-gradient(
+    0deg,
+    #06100ee6,
+    #06100e1f 53%,
+    transparent 80%,
+    #050c0b4d
+  );
+}
+
+.knowledge-card .card-title-row {
+  justify-content: center;
+}
+
+.knowledge-card .card-title-row h3 {
+  font-size: clamp(27px, 2.3vw, 34px);
+  line-height: 1;
+  text-shadow: 0 2px 16px #000;
+}
+
+.knowledge-card .phonetic {
+  margin: 8px 0 12px;
+}
+
+.knowledge-card .meaning {
+  min-height: 0;
+  margin: 0 0 12px;
+  color: #e4e3d3;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.65;
+  white-space: normal;
+  overflow: visible;
+}
+
+.knowledge-card .visual-memory {
+  justify-content: center;
+  min-height: 0;
+  margin: 0 0 16px;
+  color: color-mix(in srgb, var(--art-color) 84%, #fff);
+  font-size: 10px;
+}
+
+.knowledge-card .card-footer {
+  margin-top: 0;
+  padding-top: 11px;
+}
+
+.knowledge-card .favorite-button {
+  opacity: 0;
+  transform: translateY(-5px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.3s ease,
+    color 0.2s,
+    background 0.2s;
+}
+
+.knowledge-card:hover .favorite-button,
+.knowledge-card .favorite-button:focus-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-grid.is-sorting .knowledge-card .card-body,
+.card-grid.is-sorting .knowledge-card .favorite-button {
+  opacity: 0;
+}
+
+@media (max-width: 650px) {
+  .knowledge-card .card-body {
+    padding: 54px 16px 24px;
+  }
+
+  .knowledge-card .card-title-row h3 {
+    font-size: 24px;
+  }
+
+  .knowledge-card .phonetic {
+    margin: 5px 0 8px;
+    font-size: 7px;
+  }
+
+  .knowledge-card .meaning {
+    margin-bottom: 9px;
+    font-size: 10px;
+    line-height: 1.55;
+  }
+
+  .knowledge-card .visual-memory {
+    margin-bottom: 0;
+    font-size: 8px;
+    line-height: 1.5;
+  }
+
+  .knowledge-card .card-footer {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  .pointer-hint {
+    display: none;
+  }
+
+  .touch-hint {
+    display: inline;
+  }
+
+  .drag-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knowledge-card .card-body,
+  .knowledge-card .favorite-button {
+    transform: none;
+  }
+
+  .knowledge-card.is-dragging,
+  .knowledge-card.is-drop-target,
+  .knowledge-card.card-drag-preview {
+    transform: none;
+  }
+}

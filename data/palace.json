@@ -1,0 +1,190 @@
+{
+  "spaces": [
+    {
+      "id": "dorm",
+      "name": "寝室",
+      "description": "木质桌面，窗帘过滤后的暖光，走廊偶有脚步声。",
+      "loci": [
+        {
+          "id": "dorm-1",
+          "name": "房门",
+          "order": 1,
+          "description": ""
+        },
+        {
+          "id": "dorm-2",
+          "name": "书桌",
+          "order": 2,
+          "description": ""
+        },
+        {
+          "id": "dorm-3",
+          "name": "衣柜",
+          "order": 3,
+          "description": ""
+        },
+        {
+          "id": "dorm-4",
+          "name": "床边",
+          "order": 4,
+          "description": ""
+        },
+        {
+          "id": "dorm-5",
+          "name": "窗台",
+          "order": 5,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "math",
+      "name": "书房",
+      "description": "银杏树里的数学书房。沿旋梯上楼观星，在楼下转动黄铜手柄，练习矩阵降幂。",
+      "loci": []
+    },
+    {
+      "id": "classroom",
+      "name": "教室",
+      "description": "窗光掠过课桌，粉笔划过黑板，尾音在室内回响。",
+      "loci": [
+        {
+          "id": "classroom-1",
+          "name": "前门",
+          "order": 1,
+          "description": ""
+        },
+        {
+          "id": "classroom-2",
+          "name": "讲台",
+          "order": 2,
+          "description": ""
+        },
+        {
+          "id": "classroom-3",
+          "name": "黑板",
+          "order": 3,
+          "description": ""
+        },
+        {
+          "id": "classroom-4",
+          "name": "课桌",
+          "order": 4,
+          "description": ""
+        },
+        {
+          "id": "classroom-5",
+          "name": "后门",
+          "order": 5,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "lab",
+      "name": "实验室",
+      "description": "冷白顶灯，轻微的风机声，台面有冰凉的金属触感。",
+      "loci": [
+        {
+          "id": "lab-1",
+          "name": "门口",
+          "order": 1,
+          "description": ""
+        },
+        {
+          "id": "lab-2",
+          "name": "超净台",
+          "order": 2,
+          "description": ""
+        },
+        {
+          "id": "lab-3",
+          "name": "离心机",
+          "order": 3,
+          "description": ""
+        },
+        {
+          "id": "lab-4",
+          "name": "通风橱",
+          "order": 4,
+          "description": ""
+        },
+        {
+          "id": "lab-5",
+          "name": "样品柜",
+          "order": 5,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "batches": [
+    {
+      "id": "starter-demo",
+      "title": "灯亮以后 · 初访实验室",
+      "spaceId": "lab",
+      "spaceName": "实验室",
+      "openingNarration": "老朋友，我替你点亮实验室的灯，先到门口停一停。沿着 ① 门口 → ② 超净台 → ③ 离心机 往前走，每处只带走一个清晰的物理动作。",
+      "stations": [
+        {
+          "id": "demo-1",
+          "order": 1,
+          "cardId": "ephemeral",
+          "locusId": "lab-1",
+          "locusName": "门口",
+          "knowledgeType": "vocab",
+          "keyword": "Ephemeral",
+          "coreMeaning": "短暂的；转瞬即逝的",
+          "phoneticOrTag": "/ɪˈfem.ər.əl/",
+          "firstPrincipleFormula": "希腊语 ephēmeros：epi-（仅限）+ hēmera（一日）→ 只活一天的蜉蝣",
+          "cognateOrExtension": "ephemera（转瞬即逝之物）",
+          "visualSummary": "门边樱花光瓣与蜉蝣骤然盛放又化作星屑消散",
+          "hudLine1": "1. 门口 | Ephemeral",
+          "hudLine2": "epi- + hēmera → 一日蜉蝣与散落光瓣 · 转瞬即逝",
+          "commentary": "在实验室门口停一步，看冷白灯下的樱花光瓣与微光蜉蝣刚在门槛盛放，便化作星尘散入空气。\n记住它的骨血：epi-（仅限）加上 hēmera（一日），原指朝生暮死的蜉蝣。\n合上怀表时，把这种“存在虽短却动人”的瞬间交给 Ephemeral，顺手带走同源词 ephemera。",
+          "rawImagePath": "/assets/scenes/939ee474-396a-4734-a481-f28abef057f7.jpg",
+          "hudImagePath": "/assets/scenes/b02cdbdb-e141-43bc-b207-3dd65dfd693a-hud.jpg"
+        },
+        {
+          "id": "demo-2",
+          "order": 2,
+          "cardId": "material-mof",
+          "locusId": "lab-2",
+          "locusName": "超净台",
+          "knowledgeType": "material",
+          "keyword": "MOF",
+          "coreMeaning": "Metal–Organic Framework · 多孔配位晶格材料",
+          "phoneticOrTag": "金属有机框架",
+          "firstPrincipleFormula": "金属离子/簇（节点）+ 有机配体（连杆）→ 配位自组装多孔晶体框架",
+          "cognateOrExtension": "UiO-66、ZIF-8 等皆属 MOF 家族；用于吸附、分离与催化",
+          "visualSummary": "超净台玻璃罩内悬浮着金蓝交织的多孔水晶框架宫殿，发光分子穿行孔道",
+          "hudLine1": "2. 超净台 | MOF",
+          "hudLine2": "金属节点 + 有机配体 → 悬浮多孔水晶宫殿 · 金属有机框架",
+          "commentary": "走到超净台前，隔着玻璃罩看那座悬浮的多孔水晶宫殿：金属簇作金光节点，有机配体作晶莹连杆。\n结构决定性能——节点、配体与拓扑几何共同撑开规整的纳米孔道，让气体分子顺着通道穿梭。\n下次写材料机制时，先在脑中摸一摸这座架在超净台上的多孔宫殿，再区分 MOF 家族与 UiO-66 成员。",
+          "rawImagePath": "/assets/scenes/38c3769b-7d03-41b0-9a3f-06e8ebab5918.jpg",
+          "hudImagePath": "/assets/scenes/5a836894-8d3c-4bca-9d92-cc7377d7a6a8-hud.jpg"
+        },
+        {
+          "id": "demo-3",
+          "order": 3,
+          "cardId": "resilience",
+          "locusId": "lab-3",
+          "locusName": "离心机",
+          "knowledgeType": "vocab",
+          "keyword": "Resilience",
+          "coreMeaning": "韧性；受挫后回弹恢复的能力",
+          "phoneticOrTag": "/rɪˈzɪl.i.əns/",
+          "firstPrincipleFormula": "拉丁语 resilire：re-（回）+ salire（跳）→ 受压弯折后猛然回弹",
+          "cognateOrExtension": "resilient（有恢复力的）；build resilience（培养韧性）",
+          "visualSummary": "离心机转台风暴中弯折的晶木枝干骤然回弹挺直并抽出翡翠新芽",
+          "hudLine1": "3. 离心机 | Resilience",
+          "hudLine2": "re-（回）+ salire（跳）→ 风暴中回弹抽芽 · 韧性与恢复力",
+          "commentary": "最后停在离心机旁，看青色离心气旋把树干压弯，下一瞬金色纹理沿着木芯回弹挺直、枝头抽芽。\n这就是拉丁词根 re-（回）与 salire（跳）的原始物理动作——不是硬扛不弯，而是弯后能跳回来。\n离开实验室前默念一遍：受压回弹的力量叫 Resilience，形容词便是 resilient。",
+          "rawImagePath": "/assets/scenes/759b1624-2b44-4922-b539-4a1d1ac5174f.jpg",
+          "hudImagePath": "/assets/scenes/91918d72-ad10-4e85-9d52-d95551c717c1-hud.jpg"
+        }
+      ],
+      "createdAt": "2026-12-11T11:23:20.506Z"
+    }
+  ]
+}

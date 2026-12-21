@@ -1,0 +1,155 @@
+dialog.modal:has(> .route-planner) {
+  width: min(960px, calc(100vw - 28px));
+  background: #fcfbf7;
+  color: #172e46;
+  border-color: #d7cfbc;
+  box-shadow: 0 20px 80px #12263f40;
+  overscroll-behavior: contain;
+}
+
+dialog.modal:has(> .route-planner)::backdrop {
+  background: #192f495c;
+  backdrop-filter: blur(7px);
+}
+
+dialog.modal:has(> .route-planner) .modal-close {
+  color: #364f67;
+  background: transparent;
+  top: 25px;
+  right: 22px;
+}
+
+.route-planner {
+  --brass: #99763e;
+  --rule: #e3ded2;
+  --hint: #566779;
+  --inset: clamp(20px, 3vw, 34px);
+  color-scheme: light;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.route-planner :focus-visible { outline: 2px solid #547594; outline-offset: 2px; }
+.route-planner button { background: transparent; border-radius: 8px; padding: 8px; }
+.route-planner :where(header, footer, h2, .plan-tools, .plan-tools label, .plan-count, .plan-card, .plan-stops li, .plan-copy) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.route-planner :is(header, .plan-count) { justify-content: space-between; }
+.route-planner header {
+  padding: 22px 78px 22px var(--inset);
+  border-bottom: 1px solid var(--rule);
+}
+.route-planner h2 { color: inherit; font: 600 25px/1.4 var(--cn-serif); }
+.route-planner h2 svg { color: var(--brass); stroke-width: 1.6; }
+.route-planner :is(select, .plan-tools label, textarea) {
+  border: 1px solid #8f9aa4;
+  background: #fff;
+  color: inherit;
+  border-radius: 8px;
+  padding: 9px 12px;
+}
+.route-planner select { max-width: 48%; cursor: pointer; }
+.route-planner .plan-body { display: grid; grid-template-columns: 1.15fr 1fr; }
+.plan-body > section { min-width: 0; padding: 24px var(--inset); }
+.plan-body > section + section { border-left: 1px solid var(--rule); }
+.plan-body p { font-size: 14px; color: var(--hint); }
+.plan-count, .plan-tools { min-height: 44px; margin-bottom: 14px; }
+.plan-count strong { font-family: var(--cn-serif); font-size: 17px; }
+.plan-count button, .route-planner footer button { font-size: 13px; }
+.route-planner .plan-tools label { flex: 1; min-width: 0; color: var(--hint); gap: 8px; }
+.plan-tools label:focus-within { outline: 2px solid #547594; outline-offset: 2px; }
+.route-planner .plan-tools input {
+  width: 100%; padding: 0; color: #172e46; outline: 0; border: 0; background: transparent;
+}
+.plan-tools input::placeholder { color: var(--hint); }
+.plan-tools button { border: 1px solid #8f9aa4; padding-inline: 12px; white-space: nowrap; }
+.plan-tools button[aria-pressed="true"] { color: #fff; border-color: #1e3954; background: #1e3954; }
+
+.plan-cards, .plan-stops {
+  height: clamp(248px, 100dvh - 320px, 412px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #c7ced2 transparent;
+  scrollbar-width: thin;
+  margin: -4px;
+  padding: 4px;
+}
+.route-planner .plan-card {
+  text-align: left;
+  width: 100%;
+  border: 1px solid transparent;
+  margin-bottom: 6px;
+}
+.plan-card[aria-pressed="true"] { background: #f5efe3; border-color: #bf9f6c; }
+.plan-card img, .plan-card b {
+  width: 42px; height: 56px; flex: none; border-radius: 5px;
+  object-fit: cover; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px;
+}
+.plan-card b { display: grid; place-items: center; font: 24px var(--serif); background: #eee8db; }
+.plan-card > span, .plan-stops li > span { min-width: 0; flex: 1; }
+.plan-card strong, .plan-card small, .plan-stops strong, .plan-stops small {
+  display: block; white-space: nowrap; text-overflow: ellipsis; overflow: hidden;
+}
+.plan-card strong, .plan-stops strong { font-size: 16px; font-weight: 600; }
+.plan-card small, .plan-stops small { color: var(--hint); margin-top: 2px; font-size: 13px; }
+.plan-stops li { position: relative; min-height: 80px; }
+.plan-stops li:not(:last-child)::after {
+  position: absolute; content: ""; left: 18px; top: calc(50% + 18px);
+  height: calc(100% - 36px); border-left: 1px dashed #b2b7bd;
+}
+.plan-stops b {
+  display: grid; place-items: center; flex: none;
+  width: 36px; height: 36px; border: 1px dashed #8f9aa4; border-radius: 50%;
+  color: var(--hint); font: 18px var(--serif);
+}
+.plan-stops .is-assigned b { background: #1e3954; border: 1px solid #1e3954; color: #fff0d3; }
+.plan-stops .is-assigned small, .plan-card[aria-pressed="true"] svg { color: #805e29; }
+.plan-stops .is-assigned::after { border-left: 1px solid var(--brass); }
+.plan-stops li div { display: flex; }
+.plan-stops button { line-height: 0; width: 36px; height: 36px; }
+.route-planner textarea {
+  display: block; width: calc(100% - 2 * var(--inset)); height: 132px;
+  margin: 0 var(--inset) 20px; resize: vertical;
+}
+.route-planner footer {
+  border-top: 1px solid var(--rule);
+  padding: 20px var(--inset);
+}
+.route-planner footer span { flex: 1; color: var(--hint); font-size: 13px; }
+.route-planner footer .plan-copy {
+  background: #1e3954; color: white; padding: 11px 20px 11px 18px;
+  font-size: 14px; font-weight: 600; justify-content: center;
+}
+
+@media (hover: hover) {
+  .route-planner button:not(:disabled):not([aria-pressed="true"]):not(.plan-copy):hover { background: #e8edf1; }
+  .route-planner footer .plan-copy:not(:disabled):hover { background: #2e5070; }
+  dialog.modal:has(> .route-planner) .modal-close:hover { background: #e8edf1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .route-planner button { transition: background-color 150ms, color 150ms, scale 150ms ease-out; }
+  .route-planner button:enabled:active { scale: 0.96; }
+}
+@media (max-width: 740px) {
+  .route-planner .plan-body { grid-template-columns: 1fr; }
+  .plan-body > section { padding-block: 16px; }
+  .plan-body > section + section { border-left: 0; border-top: 1px solid var(--rule); }
+  .plan-cards, .plan-stops { overscroll-behavior: auto; }
+  .plan-cards { height: clamp(164px, 30dvh, 260px); }
+  .plan-stops { height: auto; max-height: 206px; }
+  .plan-stops li { min-height: 66px; }
+  .plan-count, .plan-tools { margin-bottom: 6px; }
+  .route-planner footer { flex-wrap: wrap; gap: 8px; padding-block: 14px; }
+  .route-planner footer span { flex-basis: 100%; }
+  .route-planner footer .plan-copy { flex: 1; }
+}
+@media (max-width: 480px) {
+  .route-planner header { align-items: stretch; flex-direction: column; padding: 16px var(--inset); }
+  .route-planner select { max-width: 100%; }
+  .route-planner h2 { font-size: 22px; }
+  dialog.modal:has(> .route-planner) .modal-close { top: 15px; right: 14px; }
+  .route-planner .plan-tools { gap: 8px; }
+  .plan-tools button { font-size: 13px; }
+}

@@ -1,0 +1,279 @@
+@font-face {
+  font-family: "Fusion Pixel";
+  src: url("/fonts/fusion/fusion-pixel-12px-proportional-zh_hans.ttf.woff2") format("woff2");
+  font-display: swap;
+}
+.museum-tools .motion-switch {
+  width: auto;
+  min-height: 32px;
+  padding: 0 10px;
+  white-space: nowrap;
+  font-size: 13px;
+  border: 1px solid #b7c1c8;
+  border-radius: 6px;
+}
+.pixel {
+  --pixel-type: "Fusion Pixel", "Microsoft YaHei", sans-serif;
+  --paper: #fffdf5;
+  --ink: #203557;
+  --brass: #4262a1;
+  --subtle: #4d5c76;
+  --hairline: #ccd4db;
+  background: var(--paper);
+  color: var(--ink);
+}
+.pixel .museum-header { background: var(--paper); border-bottom: 2px solid var(--ink); }
+.pixel .museum-navbar { height: 74px; }
+.museum-navbar nav { gap: min(2.25vw, 42px); }
+.pixel .wordmark, .pixel .museum-navbar button, .pixel .atlas-caption,
+.pixel .palace-page :is(h1,h2,.text-action,.wayfinder button,.room-route em,.locus-info strong),
+.pixel .atlas-stats, .pixel .atlas-stats b, .pixel .space-caption strong, .pixel .section-heading h2,
+.pixel .section-heading h2 span, .pixel .button, .pixel .secret-star, .pixel .deck-tile-copy h3,
+.pixel .new-deck-tile h3, .pixel .entry-link strong, .pixel .form-content h2, .pixel .archive-panel h2,
+.pixel :is(.recall-body, .scene-walk, .playroom) h2 {
+  font-family: var(--pixel-type);
+  font-weight: 400;
+}
+.pixel .wordmark {
+  gap: 9px;
+  letter-spacing: .035em;
+  color: var(--ink);
+  font-size: 32px;
+  -webkit-text-stroke: 1px;
+}
+.pixel .wordmark img { width: 43px; }
+.pixel .museum-navbar nav button { color: #435576; font-size: 18px; letter-spacing: .03em; }
+.pixel .museum-navbar nav button[aria-current] { color: #2d57a4; }
+.pixel .museum-navbar nav button::after { height: 4px; bottom: 0; background: #4f79ce; }
+.pixel .museum-navbar button.motion-switch { gap: 4px; }
+.pixel .museum-navbar button.motion-switch[aria-pressed=false] { background: transparent; color: var(--subtle); }
+.pixel .museum-navbar nav .pixel-icon { flex: none; }
+@media (max-width: 380px) { .motion-switch svg { display: none; } }
+.pixel .museum-tools .profile-seal { background: #dceeff; border: 2px solid var(--ink); border-radius: 5px; height: 36px; min-height: 36px; width: 36px; }
+.pixel .museum-tools .profile-seal img { width: 25px; }
+.pixel .motion-switch { color: #2b4775; background: #e5f1ff; font-size: 16px; border: 2px solid #5676a4; border-radius: 4px; }
+.pixel .panorama { left: 75%; top: 0; translate: -75% 0; }
+.pixel .horizon-art { mask-image: none; }
+.pixel .palace-horizon {
+  height: clamp(330px, 32vw, 650px);
+  border-bottom: 2px solid var(--ink);
+}
+.pixel .secret-star { top: 49%; left: 83.2%; color: #ffcd3f; }
+.pixel .secret-star svg {
+  width: 29px;
+  filter: drop-shadow(0 2px #813f24) drop-shadow(2px 0 #a36626) drop-shadow(-2px -1px #a36626) drop-shadow(0 0 5px #ffed91);
+}
+.pixel .secret-star span, .traveller span { font: 16px var(--pixel-type); border-radius: 0; }
+.traveller {
+  position: absolute;
+  left: 59.8%;
+  top: 71%;
+  translate: -50% -50%;
+  background: transparent;
+  width: max(6%, 46px);
+  height: max(21%, 58px);
+}
+.traveller b {
+  display: block;
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  translate: -50% 0;
+  font: 24px/1 var(--pixel-type);
+  color: #ffc739;
+  text-shadow: 1px 0 #946035, -1px 0 #946035, 0 1px #946035, 0 -1px #946035;
+}
+.traveller span { bottom: calc(100% + 11px); }
+@media (prefers-reduced-motion: no-preference) {
+  .traveller b { animation: beckon 2s steps(3) 2; }
+  .traveller:hover b { animation-iteration-count: infinite; }
+  @keyframes beckon { 25%, 75% { transform: translateY(-6px); } }
+}
+.pixel .palace-horizon .museum-width { padding: 0; }
+.pixel .palace-horizon h1, .pixel .section-heading h2 {
+  color: #20345e;
+  text-shadow: 0 4px #fff, 4px 4px #fff, 4px 8px #7995c775;
+  letter-spacing: .09em;
+}
+.pixel .palace-horizon h1 { font-size: clamp(60px, 5.45vw, 96px); line-height: 1.12; margin: .25em 0 .43em; }
+.pixel .atlas-caption { color: #385990; font-size: 18px; gap: 12px; letter-spacing: .16em; }
+.pixel .atlas-caption i {
+  width: 18px;
+  height: 18px;
+  background: #e6952d;
+  clip-path: polygon(40% 0,60% 0,60% 25%,75% 25%,75% 40%,100% 40%,100% 60%,75% 60%,75% 75%,60% 75%,60% 100%,40% 100%,40% 75%,25% 75%,25% 60%,0 60%,0 40%,25% 40%,25% 25%,40% 25%);
+}
+.pixel .atlas-stats span { font-size: 19px; color: #354b6f; gap: 8px; letter-spacing: 0; }
+.pixel .atlas-stats b { font-size: 26px; }
+.pixel .atlas-stats span + span::before { width: 2px; background: #7e97ba; }
+.pixel .button, .pixel .button:hover {
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  background: #fffdf2;
+  box-shadow: inset 0 -4px #e4dfcb, 0 3px var(--ink);
+  border-radius: 4px;
+  font-size: 17px;
+  line-height: 1.3;
+  padding-block: 10px 12px;
+  letter-spacing: .035em;
+}
+.pixel .button.primary {
+  background: #3868c3;
+  box-shadow: inset 0 3px #6896ee, inset 0 -4px #284f9e, 0 3px var(--ink);
+  color: #fff;
+}
+.pixel .button.danger { color: #a13d31; }
+.pixel .button:enabled:active { translate: 0 3px; box-shadow: none; scale: 1; }
+.pixel .horizon-actions { gap: 19px; }
+.pixel .horizon-actions .button { font-size: 19px; }
+.pixel .space-index { margin-top: 36px; }
+.pixel .room-enlarge { position:absolute;bottom:12px;right:12px;display:grid;place-items:center;padding:7px;background:var(--paper);border:2px solid var(--ink);box-shadow:0 2px var(--ink); }
+.pixel .button.study-door { font-size:17px;min-height:36px;border-radius:0;background:#ffedb2;padding:5px 12px; }
+.pixel .space-index .atlas-heading { flex-wrap:wrap;gap:14px; }
+@media(max-width:540px) {
+  .pixel .space-index .palace-actions { width:100%;justify-content:space-between; }
+}
+.pixel .atlas-heading h2 { letter-spacing: .05em; font-size: 30px; }
+.pixel .space-index h2::before, .pixel .exhibit-shelf h2::before {
+  content: "";
+  display: inline-block;
+  margin-right: .48em;
+  height: .65em;
+  width: .48em;
+  background: #e89930;
+  clip-path: polygon(0 0,25% 0,25% 15%,50% 15%,50% 30%,75% 30%,75% 42%,100% 42%,100% 58%,75% 58%,75% 70%,50% 70%,50% 85%,25% 85%,25% 100%,0 100%);
+}
+.pixel .space-tile, .pixel .deck-tile, .pixel .new-deck-tile {
+  border: 2px solid var(--ink);
+  background: #fffefa;
+  border-radius: 6px;
+  box-shadow: 0 4px var(--ink);
+  overflow: hidden;
+}
+.pixel .space-view, .pixel .scene-image img, .pixel .entry-link img, .pixel .filter-row label { border-radius: 2px; }
+.pixel .space-tile { background: #d8e9ff; }
+.pixel .space-tile[data-space-id=classroom] { background: #d4eddb; }
+.pixel .space-tile[data-space-id=dorm] { background: #ffddcb; }
+.pixel .space-tile[data-space-id=math] { background: #ffdf98; }
+.pixel .space-view { border-bottom: 2px solid var(--ink); }
+.pixel .space-view img { aspect-ratio: 16/9; image-rendering: pixelated; }
+.pixel .space-caption { padding: 11px 14px 14px; gap: 5px; box-shadow: inset 0 -4px #20355714; }
+.pixel .space-caption small { color: #344864; gap: 8px; }
+.pixel .space-caption strong { font-size: 24px; }
+.pixel .space-caption svg { stroke-width: 2.5; color: #345483; }
+.space-tile[draggable=true] { cursor: grab; user-select: none; }
+.space-tile[draggable=true] :is(img, .space-caption, .room-life) { pointer-events: none; }
+.space-grip {
+  display: grid; place-items: center; position: absolute; top: 9px; left: 9px;
+  width: 40px; height: 40px; touch-action: none; color: #ffedbd;
+  background: #203557db; border: 2px solid var(--ink); border-radius: 4px; box-shadow: 0 2px var(--ink);
+}
+.space-grip svg { pointer-events: none; }
+@media (hover:hover) and (pointer:fine) {
+  .space-grip { opacity: 0; pointer-events: none; width: 32px; height: 32px; }
+  .space-tile:is(:hover,:focus-visible) .space-grip { opacity: 1; }
+}
+.pixel .space-tile[data-drag=moving] { opacity: .45; cursor: grabbing; }
+.pixel .space-tile[data-drag=target] { outline: 4px solid #3868c3; outline-offset: 4px; background: #fff1be; }
+.pixel .text-action { font-size: 17px; }
+.pixel .collection { --ceiling: clamp(226px, 22vw, 390px); }
+.pixel .collection:has(.back-button) { --ceiling: clamp(300px, 22vw, 390px); }
+.pixel .button.back-button {
+  display: inline-flex;
+  margin: 0;
+  max-width: 100%;
+  padding: 7px 14px 9px;
+  min-height: 42px;
+  background: #ffecaa;
+  box-shadow: inset 0 -4px #edbb63, 0 3px var(--ink);
+  color: var(--ink);
+}
+.pixel .back-button svg { flex: none; stroke-width: 2.5; }
+.pixel .back-button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pixel .collection .back-button { margin-top: 16px; }
+.pixel .collection .back-button + .section-heading { min-height: calc(var(--ceiling) - 58px); }
+.pixel .collection .back-button + .section-heading h2 { font-size: clamp(24px, 3vw, 46px); }
+.pixel .collection-sky { mask-image: none; object-position: 61% 54%; border-bottom: 2px solid var(--ink); }
+.pixel .section-heading h2 { font-size: clamp(36px, 3.6vw, 60px); letter-spacing: .05em; }
+.pixel .section-heading h2 span { color: #385990; }
+.pixel .section-heading { gap: 26px; }
+.pixel .heading-actions { gap: 14px; }
+.pixel .collection-toolbar, .pixel .deck-grid { margin-top: 36px; }
+.pixel .filter-row label { border: 2px solid #76869e; }
+.pixel .filter-row label:focus-within { border-color: #284f9e; }
+.pixel .room-intro h1, .pixel .exhibition-heading h1 { font-size: clamp(30px, 3.5vw, 52px); }
+.pixel .exhibit-station h2 { font-size: 34px; }
+.pixel .wayfinder em { font: 20px var(--pixel-type); }
+.pixel .deck-stack > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+.pixel .deck-tile:nth-child(3n+1) .deck-stack > img { object-position: 8% center; }
+@media (hover: hover) {
+  .pixel .button:enabled:hover { background-color: #ffebbb; }
+  .pixel .button.back-button:enabled:hover { background-color: #ffda68; }
+  .pixel .button.primary:enabled:hover { background-color: #4f80dd; }
+  .pixel .space-tile:hover { color: #345ba3; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pixel:not(.still) .space-tile { transition: transform .15s steps(3), box-shadow .15s steps(3); }
+  @media (hover: hover) {
+    .pixel:not(.still) .space-tile:hover { transform: translateY(-3px); box-shadow: 0 7px var(--ink); }
+  }
+}
+@media (max-width: 1180px) {
+  .museum-navbar { width: 94%; }
+  .museum-navbar nav { gap: 19px; }
+  .museum-navbar nav button { font-size: 14px; gap: 5px; }
+  .pixel .museum-navbar nav button { font-size: 16px; }
+  .pixel .wordmark { font-size: 26px; }
+  .museum-tools { gap: 2px; }
+  .tool-separator { margin-inline: 6px 10px; }
+}
+@media (max-width: 1020px) {
+  .museum-navbar nav button svg { display: none; }
+}
+@media (max-width: 905px) {
+  .museum-navbar, .pixel .museum-navbar { height: auto; grid-template-columns: 1fr auto; grid-template-rows: 60px 45px; width: var(--page); }
+  .museum-navbar nav { grid-area: 2 / 1 / 3 / -1; gap: 12px; justify-content: space-between; }
+  .pixel .museum-navbar nav button { font-size: 17px; }
+  .pixel .palace-horizon h1 { font-size: 50px; }
+  .pixel .horizon-actions .button { min-width: 0; font-size: 17px; }
+  .pixel .space-caption { padding-inline: 12px; }
+}
+@media (max-width: 720px) {
+  .pixel .palace-horizon { height: clamp(453px, 94vw, 526px); border: 0; }
+  .pixel .panorama { translate: 0; left: max(100% - 300cqh, 50% - 219cqh); }
+  .pixel .sky-window { height: 52%; border-bottom: 2px solid var(--ink); }
+  .pixel .palace-horizon h1 { font-size: 44px; margin-bottom: 22px; }
+  .pixel .atlas-caption { font-size: 15px; }
+  .pixel .atlas-stats span { font-size: 17px; }
+  .pixel .atlas-stats b { font-size: 22px; }
+  .pixel .collection-sky { object-position: 42% center; }
+  .pixel .collection .section-heading { width: 88%; }
+  .pixel .collection .section-heading h2 { font-size: 32px; }
+  .pixel .button { font-size: 15px; }
+  .pixel .collection-toolbar, .pixel .deck-grid { margin-top: 22px; }
+  .pixel .atlas-heading h2 { font-size: 25px; }
+  .pixel .space-index { margin-top: 39px; }
+  .pixel .room-view .text-action, .pixel .exhibition-topbar .text-action { font-size: 15px; }
+  .pixel .exhibition-topbar .palace-actions { gap: 11px; }
+  .pixel .exhibition-topbar .palace-actions .button { padding-inline: 8px; gap: 4px; }
+}
+@media (max-width: 550px) {
+  .wordmark, .pixel .wordmark { font-size: 21px; letter-spacing: .03em; gap: 4px; }
+  .pixel .wordmark img, .wordmark img { width: 30px; }
+  .museum-navbar nav { gap: 3px; }
+  .museum-navbar nav button { font-size: 13px; }
+  .pixel .museum-navbar nav button { font-size: 15px; }
+  .museum-tools .motion-switch { min-height: 29px; font-size: 13px; padding-inline: 7px; }
+  .museum-tools button { width: 33px; }
+  .museum-tools .profile-seal, .pixel .museum-tools .profile-seal { width: 30px; height: 30px; min-height: 30px; }
+  .tool-separator { display: none; }
+  .pixel .collection .section-heading { width: 100%; }
+  .pixel .collection-sky { mask-image: linear-gradient(to right, #0006, #000 75%); }
+}
+@media (max-width: 365px) {
+  .traveller span { left: 80%; }
+  .pixel .museum-navbar nav button, .museum-navbar nav button { font-size: 12px; }
+  .museum-tools button { width: 31px; }
+  .wordmark, .pixel .wordmark { font-size: 18px; }
+}
+.pixel .space-tile{min-width:0;width:100%;display:block}

@@ -1,0 +1,113 @@
+/* The SVG and image use identical boxes, crops, hover transforms and masks. */
+.world-art > .art-motion {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  mix-blend-mode: screen;
+  opacity: 0.82;
+  --art-play-state: paused;
+}
+
+.world-art[data-art-mode="detail"] > .art-motion {
+  opacity: 1;
+}
+
+.world-art > .art-motion[data-motion-running="true"] {
+  --art-play-state: running;
+}
+
+.world-art > .world-vignette {
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Replace the old generic hover sparkles on cards with scene-specific motion. */
+.knowledge-card .art-panel::after {
+  display: none;
+}
+
+.art-motion-item {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation-duration: var(--motion-duration);
+  animation-delay: var(--motion-delay);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-play-state: var(--art-play-state);
+  will-change: transform, opacity;
+}
+
+.preserve-scene > .art-motion {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 16%,
+    #000 25%,
+    #000 75%,
+    transparent 84%
+  );
+}
+
+.motion-glow {
+  animation-name: art-light-breathe;
+}
+.motion-mist {
+  animation-name: art-mist-drift;
+}
+.motion-particles {
+  animation-name: art-particle-drift;
+  animation-timing-function: linear;
+}
+.motion-stars {
+  animation-name: art-star-shimmer;
+}
+.motion-petal {
+  --particle-turn: 48deg;
+}
+
+@keyframes art-light-breathe {
+  0%, 100% { opacity: 0.13; transform: scale(0.88); }
+  48% { opacity: 1; transform: scale(1.13); }
+  72% { opacity: 0.48; transform: scale(1); }
+}
+
+@keyframes art-mist-drift {
+  0%, 100% {
+    opacity: 0.16;
+    transform: translate(calc(-1 * var(--half-drift-x)), calc(-1 * var(--half-drift-y)));
+  }
+  50% {
+    opacity: 0.88;
+    transform: translate(var(--half-drift-x), var(--half-drift-y));
+  }
+}
+
+@keyframes art-particle-drift {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  18% { opacity: 0.9; }
+  75% { opacity: 0.7; }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift-x), var(--drift-y)) rotate(var(--particle-turn, 0deg));
+  }
+}
+
+@keyframes art-star-shimmer {
+  0%, 100% { opacity: 0.08; transform: scale(0.7); }
+  42% { opacity: 1; transform: scale(1.05); }
+  68% { opacity: 0.28; transform: scale(0.85); }
+}
+
+body:has(dialog[open]) .knowledge-card .art-motion,
+body:has(.knowledge-card.is-dragging) .art-motion,
+.knowledge-card.card-drag-preview .art-motion {
+  --art-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-art > .art-motion {
+    display: none;
+  }
+}

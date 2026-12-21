@@ -1,0 +1,540 @@
+/* The four worlds are independent of the four rarity levels. */
+.theme-depths {
+  --art-color: #7bd9c2 !important;
+  --art-bg: #153c3e !important;
+  --world-glow: #45ccb0;
+  --world-rgb: 69, 204, 176;
+}
+.theme-moonlit {
+  --art-color: #c8aae6 !important;
+  --art-bg: #342340 !important;
+  --world-glow: #ba8fef;
+  --world-rgb: 186, 143, 239;
+}
+.theme-astral {
+  --art-color: #7fc7ec !important;
+  --art-bg: #193747 !important;
+  --world-glow: #5ebcf4;
+  --world-rgb: 94, 188, 244;
+}
+.theme-embers {
+  --art-color: #ebbc7e !important;
+  --art-bg: #3f2f22 !important;
+  --world-glow: #e6a053;
+  --world-rgb: 230, 160, 83;
+}
+.search-box input {
+  font-size: 12px;
+}
+.filter-select select {
+  font-size: 11px;
+}
+.results-bar {
+  font-size: 10px;
+}
+.art-panel {
+  height: 204px;
+  background:
+    radial-gradient(
+      ellipse at 50% 46%,
+      rgba(var(--world-rgb), 0.15),
+      transparent 65%
+    ),
+    linear-gradient(155deg, var(--art-bg), #101b1b);
+  box-shadow: inset 0 -35px 40px #090f0d55;
+}
+.art-panel > .card-art {
+  filter: drop-shadow(0 0 2px rgba(var(--world-rgb), 0.38));
+  transition:
+    transform 0.7s,
+    filter 0.7s;
+}
+.art-panel:before {
+  border-color: rgba(var(--world-rgb), 0.16);
+}
+.art-panel:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 24% 35%,
+      rgba(var(--world-rgb), 0.9) 0 1px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle at 80% 67%,
+      rgba(var(--world-rgb), 0.8) 0 1px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle at 72% 18%,
+      rgba(var(--world-rgb), 0.6) 0 1px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle at 10% 83%,
+      rgba(var(--world-rgb), 0.5) 0 1px,
+      transparent 2px
+    );
+  opacity: 0.5;
+  transition: opacity 0.5s;
+}
+.knowledge-card {
+  background: linear-gradient(170deg, #17231e, #16201a);
+  box-shadow:
+    0 8px 20px #03070466,
+    inset 0 0 0 3px #0d150d33;
+  transition:
+    transform 0.23s ease-out,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.knowledge-card:hover {
+  box-shadow:
+    0 20px 35px #0007,
+    0 0 26px rgba(var(--world-rgb), 0.14),
+    0 0 4px color-mix(in srgb, var(--rarity) 30%, transparent);
+}
+.knowledge-card:hover .art-panel > .card-art {
+  filter: drop-shadow(0 0 4px rgba(var(--world-rgb), 0.55));
+  transform: scale(1.045);
+}
+.knowledge-card:hover .art-panel:after {
+  opacity: 1;
+  animation: world-sparks 4s ease-in-out infinite;
+}
+.card-body {
+  padding: 16px 17px 14px;
+}
+.card-title-row h3 {
+  font-size: 32px;
+  color: #efe6cc;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.phonetic {
+  font-size: 10px;
+  color: #91a698;
+  margin: 7px 0 13px;
+}
+.meaning {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.8;
+  color: #d7dfcc;
+  letter-spacing: 0.3px;
+  min-height: 43px;
+  white-space: normal;
+  margin-bottom: 8px;
+  overflow: visible;
+  text-overflow: clip;
+}
+.card-example {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.25;
+  color: #a4b5a0;
+  font-style: italic;
+  font-weight: 500;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: 40px;
+  margin: 0 0 15px;
+  padding-left: 9px;
+  border-left: 1px solid rgba(var(--world-rgb), 0.32);
+}
+.card-example strong {
+  font-weight: 600;
+  color: var(--art-color);
+}
+.card-footer {
+  font-size: 9px;
+  padding-top: 12px;
+}
+.rarity-label {
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+.rarity-label > i {
+  width: 6px;
+  height: 6px;
+  box-shadow: 0 0 6px color-mix(in srgb, currentColor 30%, transparent);
+}
+.edition-label {
+  font-size: 7px;
+  letter-spacing: 1.8px;
+}
+.art-category {
+  font-size: 8px;
+  opacity: 0.85;
+}
+.card-number {
+  opacity: 0.8;
+}
+.favorite-button {
+  padding: 6px;
+  color: #b7c6b388;
+  background: #0e1b1988;
+  border-color: #8dc7a323;
+}
+.favorite-button:hover,
+.favorite-button.is-favorite {
+  color: #f0d18c;
+  background: #33432acc;
+  border-color: #bfa06780;
+  box-shadow: 0 0 12px #c4a0552e;
+}
+.knowledge-card:before {
+  content: "";
+  position: absolute;
+  z-index: 6;
+  inset: -1px;
+  padding: 1.5px;
+  pointer-events: none;
+  border-radius: 8px;
+  background: conic-gradient(
+    from var(--edge-angle),
+    transparent 0deg,
+    var(--rarity) 60deg,
+    #f2eed5 75deg,
+    transparent 90deg,
+    transparent 180deg,
+    var(--world-glow) 240deg,
+    transparent 270deg
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.knowledge-card:hover:before {
+  opacity: 0.9;
+  animation: edge-orbit 5s linear infinite;
+}
+.knowledge-card:hover .sigil-orbit {
+  animation: sigil-turn 45s linear infinite;
+  transform-origin: 160px 119px;
+}
+.knowledge-card:focus-within {
+  border-color: var(--rarity);
+}
+.detail-art-side {
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      rgba(var(--world-rgb), 0.2),
+      transparent 75%
+    ),
+    #111e18;
+}
+.detail-art-frame {
+  color: var(--art-color);
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(var(--world-rgb), 0.16),
+      transparent 70%
+    ),
+    #142019;
+  box-shadow:
+    0 20px 35px #0005,
+    0 0 40px rgba(var(--world-rgb), 0.08);
+}
+.detail-art-frame .card-art {
+  filter: drop-shadow(0 0 3px rgba(var(--world-rgb), 0.4));
+}
+.detail-copy h3 {
+  font-size: 17px;
+  color: #e0e4ce;
+}
+.definition {
+  font-size: 20px;
+  color: #b4c1a5;
+}
+.example-block p,
+.memory-block p {
+  font-size: 12px;
+}
+.example-block blockquote {
+  font-size: 22px;
+}
+.detail-label {
+  font-size: 11px;
+}
+.detail-category {
+  font-size: 10px;
+}
+.tags button {
+  font-size: 10px;
+}
+.source-note {
+  font-size: 9px;
+}
+.back-button {
+  padding-top: 15px;
+}
+.page-footer {
+  font-size: 9px;
+}
+.backup-controls > button {
+  font-size: 9px;
+}
+.hero .orbit-star {
+  color: #c0cda1;
+  text-shadow: 0 0 14px #8eaf8260;
+}
+.card-grid {
+  align-items: stretch;
+}
+.knowledge-card,
+.card-open {
+  height: 100%;
+}
+.card-open {
+  display: flex;
+  flex-direction: column;
+}
+.art-panel {
+  width: calc(100% - 12px);
+  flex-shrink: 0;
+}
+.card-body {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.card-footer {
+  margin-top: auto;
+}
+.world-ornament {
+  pointer-events: none;
+}
+@property --edge-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes edge-orbit {
+  to {
+    --edge-angle: 360deg;
+  }
+}
+@keyframes sigil-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes world-sparks {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+@media (max-width: 1250px) {
+  .hero h1 {
+    font-size: 28px;
+  }
+  .hero-copy > p {
+    font-size: 11px;
+  }
+  .hero-stats {
+    font-size: 10px;
+  }
+  .card-title-row h3 {
+    font-size: 31px;
+  }
+  .nav-item {
+    font-size: 12px;
+  }
+  .category-nav {
+    font-size: 11px;
+  }
+  .sidebar-bottom {
+    padding-top: 26px;
+  }
+  .filter-select select {
+    font-size: 10px;
+  }
+}
+@media (max-width: 950px) {
+  .hero h1 {
+    font-size: 24px;
+  }
+  .hero-copy > p {
+    font-size: 10px;
+  }
+  .hero-stats {
+    font-size: 9px;
+  }
+  .breadcrumb {
+    font-size: 10px;
+  }
+  .hero .eyebrow {
+    font-size: 7px;
+  }
+  .card-title-row h3 {
+    font-size: 32px;
+  }
+  .nav-item {
+    font-size: 11px;
+  }
+  .category-nav {
+    font-size: 10px;
+  }
+}
+@media (max-width: 650px) {
+  .hero h1 {
+    font-size: 26px;
+  }
+  .hero-copy > p {
+    font-size: 10px;
+    max-width: 270px;
+  }
+  .eyebrow {
+    font-size: 6px !important;
+    letter-spacing: 1.5px;
+  }
+  .hero-stats {
+    font-size: 8px;
+  }
+  .hero-illustration {
+    opacity: 0.65;
+  }
+  .category-nav {
+    display: none;
+  }
+  .breadcrumb {
+    font-size: 9px;
+  }
+  .breadcrumb-deck {
+    max-width: 100px;
+  }
+  .collection-tabs > button {
+    font-size: 11px;
+  }
+  .collection-tabs > span {
+    font-size: 8px;
+  }
+  .filter-select select {
+    font-size: 10px;
+  }
+  .filter-select.sort-select {
+    padding-right: 0;
+  }
+  .results-bar {
+    font-size: 9px;
+  }
+  .results-bar button.clear-filters {
+    font-size: 8px;
+    margin-left: 6px;
+  }
+  .art-panel {
+    height: 150px;
+    width: calc(100% - 10px);
+  }
+  .card-body {
+    padding: 12px 11px;
+  }
+  .card-title-row h3 {
+    font-size: 26px;
+  }
+  .phonetic {
+    font-size: 8px;
+    letter-spacing: 0;
+    margin: 7px 0 10px;
+  }
+  .meaning {
+    font-size: 11px;
+    line-height: 1.7;
+    min-height: 38px;
+    margin-bottom: 8px;
+    letter-spacing: 0;
+  }
+  .card-example {
+    font-size: 14px;
+    line-height: 1.22;
+    height: 35px;
+    margin-bottom: 12px;
+    padding-left: 6px;
+  }
+  .card-footer {
+    font-size: 7px;
+    padding-top: 10px;
+  }
+  .rarity-label {
+    font-size: 8px;
+    gap: 5px;
+  }
+  .rarity-label > i {
+    width: 5px;
+    height: 5px;
+  }
+  .edition-label {
+    font-size: 5px;
+    letter-spacing: 1.2px;
+  }
+  .art-category {
+    font-size: 6px;
+  }
+  .favorite-button {
+    padding: 4px;
+  }
+  .page-footer,
+  .backup-controls > button {
+    font-size: 8px;
+  }
+  .detail-copy h3 {
+    font-size: 16px;
+  }
+  .example-block p,
+  .memory-block p {
+    font-size: 12px;
+  }
+  .source-note {
+    font-size: 8px;
+  }
+  .detail-art-side {
+    min-height: 210px;
+  }
+  .collection-grid {
+    gap: 14px;
+  }
+  .card-title-row h3 {
+    letter-spacing: -0.5px;
+  }
+  .nav-item {
+    font-size: 11px;
+  }
+  .back-button {
+    padding-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .knowledge-card:hover .card-art {
+    transform: none;
+  }
+  .knowledge-card:hover {
+    transform: none;
+  }
+  .knowledge-card:hover .art-panel:after {
+    transform: none;
+  }
+}
