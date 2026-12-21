@@ -15,7 +15,7 @@ for(const r of rooms)for(const src of [r.image,...r.spots.map(p=>p.card?.image)]
 }
 const {outputFiles}=await build({entryPoints:["src/client/study/standalone.tsx"],jsx:"automatic",bundle:true,
   minify:true,platform:"browser",target:"es2022",outdir:"output",write:false,legalComments:"inline",
-  define:{"process.env.NODE_ENV":'"production"'}});
+  define:{"import.meta.env.BASE_URL":'"/"',"process.env.NODE_ENV":'"production"'}});
 const code=ext=>outputFiles.find(f=>f.path.endsWith(ext)).text;
 const font=await dataURL("public/fonts/fusion/fusion-pixel-12px-proportional-zh_hans.ttf.woff2","font/woff2");
 const license=(await readFile("public/fonts/fusion/OFL.txt","utf8")).replaceAll("--","–");

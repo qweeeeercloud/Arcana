@@ -1,7 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { StateSnapshot } from "../../server/storage/store.js";
 
+export const browserOnly = import.meta.env.MODE === "pages";
+
 export async function request<T>(url: string, options?: RequestInit): Promise<T> {
+  if (browserOnly) {
+    const { browserRequest } = await import("./browserState");
+    return await browserRequest(url, options) as T;
+  }
   const response = await fetch(url, options);
   const data = await response.json();
   if (!response.ok) throw new ApiError(data.error || "本地服务请求失败。", response.status);
@@ -35,7 +41,7 @@ export function useLocalState() {
       setProblem(null);
       return true;
     } catch {
-      if (token === sequence.current) setProblem("无法连接本地档案服务。");
+      if (token === sequence.current) setProblem(browserOnly ? "无法打开浏览器档案，请检查网络与网站存储权限。" : "无法连接本地档案服务。");
       return false;
     }
   }, []);
@@ -45,12 +51,14 @@ export function useLocalState() {
     sync();
     window.addEventListener("focus", sync);
     document.addEventListener("visibilitychange", sync);
-    const timer = window.setInterval(sync, 3500);
+    const timer = browserOnly ? undefined : window.setInterval(sync, 3500);
+    if (browserOnly) window.addEventListener("storage", sync);
     return () => {
       ++sequence.current;
       window.removeEventListener("focus", sync);
       document.removeEventListener("visibilitychange", sync);
       window.clearInterval(timer);
+      window.removeEventListener("storage", sync);
     };
   }, [refresh]);
 

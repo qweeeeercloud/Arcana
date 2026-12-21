@@ -28,8 +28,14 @@ const productionTypeScript: Plugin = {
   },
 };
 
-export default defineConfig(({ command }) => ({
-  plugins: [command === 'serve' ? react() : productionTypeScript],
+export default defineConfig(({ command, mode }) => ({
+  plugins: [command === 'serve' ? react() : productionTypeScript, mode === 'pages' && {
+    name: 'arcana-pages-art',
+    // Vite prefixes HTML and CSS URLs, but not string literals inside the client.
+    renderChunk(code) {
+      return code.replace(/(["'`])\/(art\/|sfx\/|pixel-a\.svg|archive-chest\.svg)/g, '$1/Arcana/$2');
+    },
+  }],
   esbuild: command === 'build' ? false : undefined,
   keepProcessEnv: command === 'build',
   resolve: { preserveSymlinks: true },

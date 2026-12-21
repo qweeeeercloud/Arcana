@@ -1,3 +1,4 @@
+import { browserOnly } from "../data/localState";
 import { useState } from "react";
 import { BookOpen, Check, Layers3, Lightbulb, MapPin, Plus, Star, Trash2 } from "lucide-react";
 import { MaterialFrame } from "./MaterialFrame";
@@ -227,15 +228,17 @@ function AnchorDetail({ anchor, onChange, onStudy }: {
       </form>
     ) : <>
       {anchor.hudImagePath && (
-        <img className="palace-hud" src={anchor.hudImagePath} alt={anchor.visualSummary} />
+        <img className="palace-hud" src={import.meta.env.BASE_URL + anchor.hudImagePath.slice(1)} alt={anchor.visualSummary} />
       )}
       <p className="anchor-formula">{anchor.firstPrincipleFormula}</p>
       {anchor.cognateOrExtension && <p className="anchor-ext">延伸 · {anchor.cognateOrExtension}</p>}
       <p className="palace-narration">{anchor.commentary}</p>
       <div className="palace-actions">
         {onStudy && <button className="button primary palace-gold-btn" onClick={() => onStudy(anchor.spaceId)}>进入殿堂</button>}
-        <button className="button" onClick={() => { setDraft(anchor); setOriginal(anchor); setConfirmRemove(undefined); setError(""); }}>编辑锚点</button>
-        <button className="button danger" onClick={() => setConfirmRemove(confirmRemove ? undefined : anchor)}>移除锚点</button>
+        {!browserOnly && <>
+          <button className="button" onClick={() => { setDraft(anchor); setOriginal(anchor); setConfirmRemove(undefined); setError(""); }}>编辑锚点</button>
+          <button className="button danger" onClick={() => setConfirmRemove(confirmRemove ? undefined : anchor)}>移除锚点</button>
+        </>}
       </div>
       {confirmRemove && <p className="anchor-confirm">从此卡移除当前锚点并保留历史记录。 <button className="button danger"
         disabled={busy} onClick={() => void apply(anchor, true)}>确认移除</button></p>}

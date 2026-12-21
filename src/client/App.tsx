@@ -37,7 +37,7 @@ import type {
   Rarity,
 } from "./domain/types";
 import { parseLibrary, STORAGE_KEY } from "./data/storage";
-import { json, request, useLocalState } from "./data/localState";
+import { browserOnly, json, request, useLocalState } from "./data/localState";
 import { initialState } from "./data/seed";
 import { getCardIllustration } from "./data/wordIllustrations";
 import {
@@ -886,6 +886,7 @@ export default function App() {
             <button className="button" onClick={async () => {
               if (await refresh()) { setOverlay(null); notify("已同步本地档案"); }
             }}><RefreshCw size={15} />刷新同步</button>
+            {browserOnly && <p>档案仅保存在当前浏览器。换设备或清除网站数据前，请导出备份。</p>}
             <p>JSON 备份包含卡牌、星标、卡组和锚点。</p>
             <div className="backup-controls">
               <button onClick={() => { setOverlay(null); downloadBackup(); }} disabled={!state}>
@@ -902,7 +903,7 @@ export default function App() {
                 catch { notify("浏览器中的旧档案无法解析。"); }
               }}>导入旧浏览器档案</button>}
             </div>
-            {!!state?.palace.batches.length && (
+            {!browserOnly && !!state?.palace.batches.length && (
               <details className="history-backups">
                 <summary>历史图文备份</summary>
                 {state.palace.batches.map(batch => (

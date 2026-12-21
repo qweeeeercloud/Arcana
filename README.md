@@ -1,4 +1,14 @@
-# ARCANA · 记忆殿堂
+# ARCANA · 你的第二大脑
+
+把知识放进一间你记得住的房间。下次想不起一个词、一条公式或一个概念时，沿着熟悉的路走一遍，看看哪件物品能唤起你的记忆。
+
+**[打开记忆殿堂](https://qweeeeercloud.github.io/Arcana/)** · 手机扫码即用，无需安装或登录。
+
+<a href="https://qweeeeercloud.github.io/Arcana/"><img src="docs/arcana-qr.png" width="180" height="180" alt="扫码进入 ARCANA 记忆殿堂"></a>
+
+网页版的卡牌和进度只保存在当前浏览器。换设备前，可从右上角宝箱导出收藏册 JSON，再到新设备导入。房间布局和游戏进度不会随收藏册迁移。
+
+## 从显微镜开始
 
 在实验室里，试着上下拖动显微镜的调焦旋钮。等视野清晰了，你能看出两把钥匙的齿形有什么不同吗？这个辨别细微差异的动作，就是英语单词 **distinguish** 的意思。
 
@@ -8,7 +18,7 @@ ARCANA 是一座可以动手探索的像素风记忆殿堂。你可以把单词�
 
 收藏册和记忆路线保存在本机。你也可以导出离线版，或把图文笔记归档到 Obsidian。
 
-## 快速开始
+## 在电脑上运行完整版
 
 双击 `start-palace.bat`，或在 PowerShell 运行启动器。需要 Node.js 24。首次运行按需安装依赖与构建，默认打开 `http://127.0.0.1:3188`。
 
@@ -62,6 +72,10 @@ ARCANA 保留原版卡面、音效、拖放、卡组、星标与个性化难度�
 | 写入 Obsidian | `npm run palace -- archive --batch BATCH_ID` |
 
 HUD 命令省略 `--input` 使用氛围底图。批次底图可用本地 PNG、JPEG、WebP，CLI 会生成 JPEG 场景及 HUD。归档命令可加 `--vault PATH` 覆盖本次目标。默认 Vault 为 `D:\obsidian\Literature`。
+
+## 构建手机网页版
+
+在包含首次提交的 Git 仓库中运行 `npm ci` 和 `npm run pages`，将 `dist/pages/` 发布到网站的 `/Arcana/` 路径。构建脚本从首次公开提交读取示例卡库和场景，保留本机的私人档案。编辑锚点、下载历史图文 ZIP 和归档到 Obsidian 需要电脑版。
 
 ## 验证
 

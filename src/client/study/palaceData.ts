@@ -112,7 +112,7 @@ function cardNote(card:KnowledgeCard):Note {
   const math=category==="数学"||category==="错题复盘";
   return { id,title,kind:category,meaning,phonetic,definition,example,exampleZh:exampleTranslation,
     origin:a?.firstPrincipleFormula || memoryTip, clue:a?.visualSummary,
-    image:a?.rawImagePath || getCardIllustration(card)?.src,
+    image:a?.rawImagePath ? (import.meta.env?.BASE_URL ?? "/") + a.rawImagePath.slice(1) : getCardIllustration(card)?.src,
     ...(math ? {formula:definition.split("||"),steps:memoryTip.split("\n").slice(0,2),derivation:example} : {}) };
 }
 export function makeRoom(space:Space, cards:KnowledgeCard[]):Room {

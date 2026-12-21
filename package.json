@@ -11,6 +11,7 @@
     "icons": "node scripts/build-icons.mjs",
     "dev:server": "node --import ./scripts/register-source.mjs src/server/index.ts",
     "dev:client": "vite --configLoader native --host 127.0.0.1 --strictPort",
+    "pages": "vite build --configLoader native --mode pages --base /Arcana/ --outDir dist/pages && node scripts/pages.mjs",
     "build": "vite build --configLoader native && tsc -p tsconfig.server.json",
     "start": "node dist/server/index.js",
     "test": "vitest run --configLoader native --pool threads",
